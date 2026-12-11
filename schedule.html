@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nelsi's 90-Day Master Study Schedule (Aptitude + Full-Stack & Core CS)</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-alt: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --primary: #1e40af;
+    --primary-light: #dbeafe;
+    --apt-color: #4338ca;
+    --apt-bg: #e0e7ff;
+    --java-color: #b45309;
+    --java-bg: #fef3c7;
+    --web-color: #0f766e;
+    --web-bg: #ccfbf1;
+    --dsa-color: #be123c;
+    --dsa-bg: #ffe4e6;
+    --cs-color: #6d28d9;
+    --cs-bg: #ede9fe;
+    --rev-color: #0369a1;
+    --rev-bg: #e0f2fe;
+    --success: #15803d;
+    --success-bg: #f0fdf4;
+    --success-border: #bbf7d0;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08);
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 60px;
+  }
+
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #312e81 100%);
+    color: #fff;
+    padding: 24px 20px;
+    border-bottom: 3px solid #38bdf8;
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .badge-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .h-badge {
+    background: rgba(255,255,255,0.15);
+    color: #e0f2fe;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.03em;
+  }
+
+  h1 {
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+
+  .subtitle {
+    color: #cbd5e1;
+    font-size: 0.88rem;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 13px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .btn-light {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+  .btn-light:hover { background: rgba(255,255,255,0.25); }
+
+  .btn-danger {
+    background: rgba(225,29,72,0.25);
+    color: #fecdd3;
+    border: 1px solid rgba(244,63,94,0.45);
+  }
+  .btn-danger:hover { background: rgba(225,29,72,0.4); }
+
+  .progress-card {
+    background: rgba(15,23,42,0.55);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-top: 18px;
+  }
+
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.86rem;
+    margin-bottom: 8px;
+  }
+
+  .progress-stats {
+    color: #7dd3fc;
+    font-weight: 700;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 10px;
+    background: rgba(255,255,255,0.16);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #38bdf8, #34d399);
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: 999px;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 20px auto 0;
+    padding: 0 20px;
+  }
+
+  /* Phase Summary Grid */
+  .phase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .phase-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 15px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.15s ease;
+  }
+  .phase-card:hover { transform: translateY(-2px); border-color: #93c5fd; }
+  .phase-card.active { border: 2px solid var(--primary); background: #eff6ff; }
+
+  .phase-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+
+  .phase-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    text-transform: uppercase;
+  }
+
+  .phase-pct {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+
+  .phase-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  .phase-sub {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .mini-bar {
+    height: 6px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .mini-bar-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  /* Controls Bar */
+  .controls-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .tab-btn {
+    background: var(--surface-alt);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tab-btn:hover { background: #e2e8f0; color: var(--text); }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .search-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+  }
+
+  .search-input {
+    flex: 1;
+    min-width: 220px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.85rem;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--primary); }
+
+  .select-box {
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.82rem;
+    background: #fff;
+    cursor: pointer;
+  }
+
+  /* Day Cards */
+  .day-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+    overflow: hidden;
+    transition: border-color 0.15s ease;
+  }
+
+  .day-card.day-complete {
+    border-color: #86efac;
+    background: #fcfffd;
+  }
+
+  .day-header {
+    padding: 13px 18px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .day-card.day-complete .day-header {
+    background: #f0fdf4;
+  }
+
+  .day-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .day-num {
+    background: #0f172a;
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 7px;
+  }
+
+  .day-card.day-complete .day-num {
+    background: var(--success);
+  }
+
+  .day-date {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .day-focus {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .day-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .day-status-pill {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--surface-alt);
+    color: var(--text-muted);
+  }
+
+  .day-card.day-complete .day-status-pill {
+    background: #dcfce7;
+    color: var(--success);
+  }
+
+  .mark-day-btn {
+    background: var(--primary-light);
+    color: var(--primary);
+    border: none;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .mark-day-btn:hover { background: #bfdbfe; }
+
+  .day-tasks {
+    padding: 12px 18px 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 10px;
+  }
+
+  .task-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: #fff;
+    transition: background 0.12s ease, border-color 0.12s ease;
+  }
+
+  .task-box:hover { background: #f8fafc; }
+
+  .task-box.checked {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+  }
+
+  .task-box input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--success);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .task-label {
+    flex: 1;
+    cursor: pointer;
+  }
+
+  .cat-badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 4px;
+  }
+
+  .c-apt { background: var(--apt-bg); color: var(--apt-color); }
+  .c-java { background: var(--java-bg); color: var(--java-color); }
+  .c-web { background: var(--web-bg); color: var(--web-color); }
+  .c-dsa { background: var(--dsa-bg); color: var(--dsa-color); }
+  .c-cs { background: var(--cs-bg); color: var(--cs-color); }
+  .c-rev { background: var(--rev-bg); color: var(--rev-color); }
+
+  .task-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .task-box.checked .task-title {
+    text-decoration: line-through;
+    color: var(--success);
+  }
+
+  .task-details {
+    font-size: 0.79rem;
+    color: var(--text-muted);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 640px) {
+    h1 { font-size: 1.28rem; }
+    .day-tasks { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div>
+        <div class="badge-row">
+          <span class="h-badge">90-DAY ROADMAP</span>
+          <span class="h-badge">DEC 12, 2026 → MAR 11, 2027</span>
+          <span class="h-badge">100% SYLLABUS COVERAGE</span>
+        </div>
+        <h1>Nelsi's Day-Wise Aptitude & Software Study Schedule</h1>
+        <p class="subtitle">Covers every single chapter & sub-topic from Aptitude PDF (Quant, LR, Verbal, DI) & Software PDF (Java, HTML/CSS/JS, SQL, DSA, DBMS, OS, CN)</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-light" onclick="jumpToToday()">📅 Jump to Today / Next Pending</button>
+        <button class="btn btn-light" onclick="exportProgress()">💾 Export Backup</button>
+        <button class="btn btn-light" onclick="document.getElementById('importFile').click()">📂 Import</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importProgress(event)">
+        <button class="btn btn-danger" onclick="resetProgress()">↺ Reset</button>
+      </div>
+    </div>
+
+    <div class="progress-card">
+      <div class="progress-top">
+        <span><strong>Overall 90-Day Schedule Completion</strong></span>
+        <span class="progress-stats" id="overallStats">0 / 0 Tasks Completed (0%) • 0 / 90 Days Done</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="overallBar"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Phase Summary Cards -->
+  <div class="phase-grid" id="phaseGrid"></div>
+
+  <!-- Filter & Search Controls -->
+  <div class="controls-bar">
+    <div class="filter-row">
+      <button class="tab-btn active" data-phase="ALL" onclick="setPhase('ALL')">All 90 Days</button>
+      <button class="tab-btn" data-phase="P1" onclick="setPhase('P1')">Days 1–25: Quant + Java Core</button>
+      <button class="tab-btn" data-phase="P2" onclick="setPhase('P2')">Days 26–50: LR + Web (HTML/CSS/JS) + SQL</button>
+      <button class="tab-btn" data-phase="P3" onclick="setPhase('P3')">Days 51–75: Verbal/DI + Complete DSA</button>
+      <button class="tab-btn" data-phase="P4" onclick="setPhase('P4')">Days 76–90: DBMS, OS, CN & Full Mocks</button>
+    </div>
+
+    <div class="search-row">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search any topic or day (e.g. Day 12, HashMap, Syllogism, Joins, Trees, OSI)..." oninput="renderSchedule()">
+      <select id="catFilter" class="select-box" onchange="renderSchedule()">
+        <option value="ALL">Subject: All</option>
+        <option value="APT">Aptitude (Quant / LR / Verbal / DI)</option>
+        <option value="JAVA">Java (Core to Java 8 & JVM)</option>
+        <option value="WEB">Frontend & SQL (HTML / CSS / JS / SQL)</option>
+        <option value="DSA">Data Structures & Algorithms (DSA)</option>
+        <option value="CS">Core CS (DBMS / OS / Computer Networks)</option>
+        <option value="REV">Sunday Revision & Mock Tests</option>
+      </select>
+      <select id="statusFilter" class="select-box" onchange="renderSchedule()">
+        <option value="ALL">Status: All Days</option>
+        <option value="PENDING">Pending Days Only</option>
+        <option value="DONE">Completed Days Only</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Day-Wise Cards Container -->
+  <div id="scheduleContainer"></div>
+</div>
+
+<script>
+// Complete 90-Day Day-Wise Curriculum mapping 100% of Aptitude Topics.pdf and Software Preparation (1).pdf
+const RAW_DAYS = [
+  // ================= PHASE 1: DAYS 1 TO 25 (QUANT + JAVA FUNDAMENTALS TO COLLECTIONS) =================
+  { day: 1, phase: "P1", focus: "Number System Basics & Java Fundamentals", tasks: [
+    { cat: "APT", title: "Quant 1A: Number System Basics", sub: "Natural, whole, integer, rational numbers, Odd & even, Prime numbers, Factors & multiples" },
+    { cat: "JAVA", title: "Java 1A: Java Fundamentals", sub: "What is Java, Features, JDK/JRE/JVM, Execution flow, Installing JDK, IDEs, Program structure, main(), Comments" }
+  ]},
+  { day: 2, phase: "P1", focus: "HCF/LCM, Divisibility & Java Variables/Data Types", tasks: [
+    { cat: "APT", title: "Quant 1A: HCF, LCM & Divisibility Rules", sub: "HCF & LCM methods, Divisibility rules (2 to 19), Remainders, Unit digit / last digit" },
+    { cat: "JAVA", title: "Java 1B: Variables & Data Types", sub: "Variables, Declaration & initialization, Primitive & Reference types, Literals, Constants, Widening/Narrowing casting, var" }
+  ]},
+  { day: 3, phase: "P1", focus: "Simplification/Surds & Java Operators", tasks: [
+    { cat: "APT", title: "Quant 1A: Simplification, BODMAS & Surds", sub: "Quick revision of Simplification & BODMAS (29.09), Fractions & decimals, Surds & indices, Approximation" },
+    { cat: "JAVA", title: "Java 1C: All Java Operators", sub: "Arithmetic, Relational, Logical, Assignment, Unary, Increment/decrement, Ternary, Bitwise, Shift operators, Precedence" }
+  ]},
+  { day: 4, phase: "P1", focus: "Percentages & Java Input/Output + Conditionals", tasks: [
+    { cat: "APT", title: "Quant 1B: Percentages", sub: "Fraction-to-percentage conversions, successive percentage change, population & election problems" },
+    { cat: "JAVA", title: "Java 1D & 1E: I/O & Conditional Statements", sub: "Scanner, BufferedReader, Command-line args, System.out; if, if-else, Nested if, else-if, switch, Enhanced switch" }
+  ]},
+  { day: 5, phase: "P1", focus: "Ratio & Proportion + Java Loops", tasks: [
+    { cat: "APT", title: "Quant 1B: Ratio & Proportion", sub: "Duplicate/triplicate ratios, mean/third/fourth proportion, coin & income ratio problems" },
+    { cat: "JAVA", title: "Java 1F: Loops & Control Jump", sub: "for, while, do-while, Nested loops, pattern printing, break & continue statements" }
+  ]},
+  { day: 6, phase: "P1", focus: "Averages & Java 1D/2D Arrays", tasks: [
+    { cat: "APT", title: "Quant 1B: Averages", sub: "Weighted average, age/weight replacement problems, batting & bowling averages" },
+    { cat: "JAVA", title: "Java 1G: Arrays & Arrays Class", sub: "1D arrays, For-each loop, 2D & Multidimensional arrays, traversal, searching, sorting, java.util.Arrays class" }
+  ]},
+  { day: 7, phase: "P1", focus: "Week 1 Review & Practice Drill", tasks: [
+    { cat: "REV", title: "Sunday Review: Week 1 Quant & Java Drill", sub: "Solve 30 mixed Number System/Percentage/Ratio Qs + write 5 Java array & loop programs in IDE" }
+  ]},
+  { day: 8, phase: "P1", focus: "Profit, Loss & Discount + Java Strings", tasks: [
+    { cat: "APT", title: "Quant 1B: Profit, Loss & Discount", sub: "CP, SP, MP, dishonest shopkeeper (false weights), successive discounts, Buy X Get Y free" },
+    { cat: "JAVA", title: "Java 1H: Strings, StringBuilder & StringBuffer", sub: "String creation, String methods, comparison (== vs equals), immutability, StringBuilder vs StringBuffer" }
+  ]},
+  { day: 9, phase: "P1", focus: "Simple & Compound Interest + Java Methods", tasks: [
+    { cat: "APT", title: "Quant 1B: Simple & Compound Interest", sub: "SI & CI formulas, 2-year & 3-year CI–SI difference, half-yearly/quarterly compounding, installments" },
+    { cat: "JAVA", title: "Java 1I: Methods & Recursion", sub: "Defining/calling methods, parameters, return values, method overloading, pass-by-value, static vs instance methods, recursion, varargs" }
+  ]},
+  { day: 10, phase: "P1", focus: "Partnership, Mixture & Ages + Java OOP Part 1", tasks: [
+    { cat: "APT", title: "Quant 1B: Partnership, Mixture & Alligation, Ages", sub: "Simple & compound partnership, rule of alligation, milk-water replacement, age ratio problems" },
+    { cat: "JAVA", title: "Java 1J: OOP Fundamentals (Class, Object, Encapsulation)", sub: "Class, Object, Fields, Methods, Constructors, this keyword, static keyword, Encapsulation, Access modifiers" }
+  ]},
+  { day: 11, phase: "P1", focus: "Time & Work + Java OOP Part 2", tasks: [
+    { cat: "APT", title: "Quant 1C: Time & Work + Pipes & Cisterns", sub: "Efficiency ratio, MDH formula, alternate days work, leaving mid-work, inlet/outlet pipes & tank leaks" },
+    { cat: "JAVA", title: "Java 1J: Inheritance, Polymorphism & Abstraction", sub: "Inheritance, Method overriding vs overloading, Polymorphism, Abstraction, Abstract class, Interface, Composition, Association, Aggregation" }
+  ]},
+  { day: 12, phase: "P1", focus: "Time, Speed & Distance + Java Packages & Exceptions", tasks: [
+    { cat: "APT", title: "Quant 1C: Time, Speed & Distance", sub: "Average speed, relative speed, early/late office problems, circular track basics" },
+    { cat: "JAVA", title: "Java 1K & 1L: Packages & Exception Handling", sub: "Built-in & user-defined packages, import; Errors vs exceptions, try-catch-finally, throw, throws, checked/unchecked/custom exceptions" }
+  ]},
+  { day: 13, phase: "P1", focus: "Trains & Boats + Java Collections (List & Set)", tasks: [
+    { cat: "APT", title: "Quant 1C: Problems on Trains & Boats and Streams", sub: "Train crossing pole/platform/moving train, Upstream & downstream speed, still water speed" },
+    { cat: "JAVA", title: "Java 1M: Collections Framework — List & Set", sub: "Collection hierarchy, List (ArrayList, LinkedList, Vector), Set (HashSet, LinkedHashSet, TreeSet)" }
+  ]},
+  { day: 14, phase: "P1", focus: "Week 2 Review & Java OOP/Collections Lab", tasks: [
+    { cat: "REV", title: "Sunday Review: Arithmetic + OOP & Collections Mini-Project", sub: "Solve 30 TSD/Work/Interest Qs + build a console Student Management CRUD app using ArrayList & HashMap" }
+  ]},
+  { day: 15, phase: "P1", focus: "Basic & Linear Algebra + Java Collections (Map & Queue)", tasks: [
+    { cat: "APT", title: "Quant 1D: Basic Algebra & Linear Equations", sub: "Algebraic identities, linear equations in 1 & 2 variables, equations involving fractions" },
+    { cat: "JAVA", title: "Java 1M: Collections — Map, Queue & Comparators", sub: "HashMap, LinkedHashMap, TreeMap, Queue, Deque, PriorityQueue, Iterator, Comparable vs Comparator" }
+  ]},
+  { day: 16, phase: "P1", focus: "Quadratic Equations & Inequalities + Java Generics & Files", tasks: [
+    { cat: "APT", title: "Quant 1D: Quadratic Equations & Inequalities", sub: "Roots of quadratic equations, sign comparison of x & y, linear & quadratic inequalities" },
+    { cat: "JAVA", title: "Java 1N & 1O: Generics & File Handling", sub: "Generic classes, methods, interfaces, wildcards; File, FileReader/Writer, BufferedReader/Writer, InputStream/OutputStream, Serialization" }
+  ]},
+  { day: 17, phase: "P1", focus: "Permutations & Combinations + Java 8+ Features", tasks: [
+    { cat: "APT", title: "Quant 1E: Permutation & Combination", sub: "Fundamental counting principle, arrangements with/without repetition, circular permutations, selections" },
+    { cat: "JAVA", title: "Java 1P: Java 8+ Fundamentals & Stream API", sub: "Lambda expressions, Functional interfaces, Method references, Stream API (filter, map, reduce, forEach), Optional, Default/static methods" }
+  ]},
+  { day: 18, phase: "P1", focus: "Probability + Java Multithreading Basics", tasks: [
+    { cat: "APT", title: "Quant 1E: Probability", sub: "Coins, dice, playing cards, balls without replacement, conditional probability & Bayes' basics" },
+    { cat: "JAVA", title: "Java 1Q: Multithreading Basics", sub: "Process vs thread, Thread class, Runnable interface, Thread lifecycle, Synchronization, Race condition, Deadlock & Executor framework basics" }
+  ]},
+  { day: 19, phase: "P1", focus: "Progressions (AP/GP), Clocks & Calendars + JVM Basics", tasks: [
+    { cat: "APT", title: "Quant 1E: Progressions (AP, GP), Clocks & Calendars", sub: "nth term & sum of AP/GP, clock angle & gain/loss, calendar odd days & leap year rules" },
+    { cat: "JAVA", title: "Java 1R: JVM Architecture & Memory Management", sub: "JVM architecture, Stack vs Heap memory, Garbage collection, Class loading mechanism" }
+  ]},
+  { day: 20, phase: "P1", focus: "Quant Data Interpretation + HTML Fundamentals", tasks: [
+    { cat: "APT", title: "Quant 1F: Data Interpretation (Part 1)", sub: "Tables, Bar Graphs, Line Graphs & Pie Charts (degree to percentage conversion)" },
+    { cat: "WEB", title: "HTML 2: Fundamentals, Text, Links & Media", sub: "HTML structure, Elements, Tags, Attributes, Comments, Headings, Paragraphs, strong/em, Lists, Hyperlinks, Images, Audio, Video, iframe" }
+  ]},
+  { day: 21, phase: "P1", focus: "Week 3 Review & Java Complete Revision", tasks: [
+    { cat: "REV", title: "Sunday Review: Advanced Quant + Java 8/JVM Assessment", sub: "Solve 30 P&C/Probability/DI Qs + review all Java topics from 1A to 1R" }
+  ]},
+  { day: 22, phase: "P1", focus: "Caselet & Missing DI + HTML Tables, Forms & Semantic HTML", tasks: [
+    { cat: "APT", title: "Quant 1F: Caselet DI, Missing-Data DI & Data Comparison", sub: "Paragraph/Venn-based caselets, missing table values, Quantity I vs Quantity II comparison" },
+    { cat: "WEB", title: "HTML 2: Tables, Forms, Semantic HTML & SEO Basics", sub: "Table, tr/th/td, colspan/rowspan; Form, Input types, Textarea, Select/Option, Checkbox/Radio, Validation; header/nav/main/section/article/aside/footer; Block vs inline, id vs class, Accessibility & SEO" }
+  ]},
+  { day: 23, phase: "P1", focus: "Basic Reasoning (Series & Analogy) + CSS Fundamentals & Box Model", tasks: [
+    { cat: "APT", title: "Logical Reasoning 2A: Series, Odd One Out, Analogy & Classification", sub: "Number Series, Alphabet Series, Alphanumeric Series, Odd One Out, Word/Number Analogy & Classification" },
+    { cat: "WEB", title: "CSS 3: Fundamentals, Styling, Box Model & Display", sub: "Inline/Internal/External CSS, Selectors, Specificity, Cascade, Inheritance; Colors, Fonts, Borders, Shadows; Content/Padding/Border/Margin, box-sizing; Block/Inline/Inline-block/None" }
+  ]},
+  { day: 24, phase: "P1", focus: "Coding & Decoding + CSS Positioning & Flexbox", tasks: [
+    { cat: "APT", title: "Logical Reasoning 2B: Coding & Decoding", sub: "Letter Coding, Number Coding, Substitution (Chinese) Coding, Position-based & Mixed Coding" },
+    { cat: "WEB", title: "CSS 3: Positioning & Flexbox Layout", sub: "Static, Relative, Absolute, Fixed, Sticky, z-index; Flex container, main/cross axis, justify-content, align-items, flex-direction, flex-wrap, gap" }
+  ]},
+  { day: 25, phase: "P1", focus: "Blood Relations & Direction Sense + CSS Grid & Responsive Design", tasks: [
+    { cat: "APT", title: "Logical Reasoning 2C: Relationships & Direction Sense", sub: "Blood Relations, Family Tree, Pointing/Coded relations; Direction Sense, Distance & Direction, Shadow problems" },
+    { cat: "WEB", title: "CSS 3: CSS Grid, Responsive Design & Animations", sub: "Grid container, rows/columns, grid areas; Media queries, Mobile-first, %, rem, em, vh, vw; Pseudo-classes/elements, Transitions, Transform, Animation, CSS Variables, Overflow" }
+  ]},
+
+  // ================= PHASE 2: DAYS 26 TO 50 (LR + JAVASCRIPT + SQL) =================
+  { day: 26, phase: "P2", focus: "Seating Arrangements + JavaScript Fundamentals & Operators", tasks: [
+    { cat: "APT", title: "Logical Reasoning 2D: Linear & Circular Seating Arrangements", sub: "Single/dual row linear seating, Circular seating (inward/outward), Floor-based arrangement" },
+    { cat: "WEB", title: "JavaScript 4: Fundamentals, Operators & Control Flow", sub: "JS vs Java, var/let/const, Data types, Type conversion/coercion; Arithmetic, Strict equality (===), Ternary, Nullish coalescing (??), Optional chaining (?.); if/else, switch, loops" }
+  ]},
+  { day: 27, phase: "P2", focus: "Ranking, Ordering & Position Problems + JS Functions & Closures", tasks: [
+    { cat: "APT", title: "Logical Reasoning 2D: Ranking, Ordering & Position Problems", sub: "Total persons in row, interchange positions, minimum/maximum overlap cases" },
+    { cat: "WEB", title: "JavaScript 4: Functions, Scope & Closures", sub: "Function declaration vs expression, Arrow functions, Default & Rest parameters, Lexical scope, Closures" }
+  ]},
+  { day: 28, phase: "P2", focus: "Week 4 Review & Responsive Portfolio Page Build", tasks: [
+    { cat: "REV", title: "Sunday Review: LR Seating/Coding + Build Responsive HTML/CSS Page", sub: "Solve 25 Seating/Blood Relation Qs + build a responsive personal portfolio page using Flexbox/Grid" }
+  ]},
+  { day: 29, phase: "P2", focus: "Logical Puzzles (Box & Scheduling) + JS Arrays & Higher-Order Methods", tasks: [
+    { cat: "APT", title: "Logical Reasoning 2E: Box & Scheduling Puzzles", sub: "Box/Puzzle arrangement, Day/Month/Year scheduling problems" },
+    { cat: "WEB", title: "JavaScript 4: Arrays & Array Methods", sub: "push, pop, shift, unshift, slice, splice, map, filter, reduce, find, some, every, sort" }
+  ]},
+  { day: 30, phase: "P2", focus: "Logical Puzzles (Selection & Distribution) + JS Objects & Strings", tasks: [
+    { cat: "APT", title: "Logical Reasoning 2E: Selection, Distribution & Matching Puzzles", sub: "Team selection with conditions, variable distribution, matching & constraint-based puzzles" },
+    { cat: "WEB", title: "JavaScript 4: Objects & Strings", sub: "Object creation, properties, methods, Destructuring, Spread operator, Object.keys/values/entries; String methods, Template literals, split/replace" }
+  ]},
+  { day: 31, phase: "P2", focus: "Syllogism & Logical Statements + JS DOM Manipulation & Events", tasks: [
+    { cat: "APT", title: "Logical Reasoning 2F: Syllogism & Statement Conclusions", sub: "Syllogism (All, Some, No, Some Not, Either-Or, Possibility), Statement & Conclusion, Statement & Assumption" },
+    { cat: "WEB", title: "JavaScript 4: DOM & Event Handling", sub: "Selecting elements (querySelector), changing HTML/CSS, Events, Event listeners, Form handling & validation" }
+  ]},
+  { day: 32, phase: "P2", focus: "Arguments, Cause-Effect & Assertion + Async JavaScript & Fetch API", tasks: [
+    { cat: "APT", title: "Logical Reasoning 2F: Arguments, Cause & Effect, Assertion & Reason", sub: "Strong vs weak arguments, Cause & Effect pairs, Assertion & Reason logic" },
+    { cat: "WEB", title: "JavaScript 4: Asynchronous JS, Promises & Fetch API", sub: "Synchronous vs asynchronous, Callback, Promise, async/await, fetch(), JSON parsing, REST API calls" }
+  ]},
+  { day: 33, phase: "P2", focus: "Analytical Reasoning (Data Sufficiency & Venn) + Advanced JS Internals", tasks: [
+    { cat: "APT", title: "Logical Reasoning 2G: Data Sufficiency, Venn Diagrams & Math Reasoning", sub: "Data Sufficiency (2 statements), Logical Venn Diagrams, Mathematical Reasoning (sign interchange)" },
+    { cat: "WEB", title: "JavaScript 4: Advanced JS Fundamentals", sub: "Execution context, Call stack, Hoisting, Event loop, Event bubbling & delegation, LocalStorage & SessionStorage" }
+  ]},
+  { day: 34, phase: "P2", focus: "Logical Connectives, Input-Output & Decision Making + SQL Basics & DDL/DML", tasks: [
+    { cat: "APT", title: "Logical Reasoning 2G: Logical Connectives, Input-Output & Decision Making", sub: "If-then/either-or connectives, Machine Input-Output shifting, Administrative Decision Making" },
+    { cat: "WEB", title: "SQL 5: Basics, DDL, DML & DQL", sub: "Database, DBMS, RDBMS, Tables/Rows/Columns, Data types; CREATE, ALTER, DROP, TRUNCATE; INSERT, UPDATE, DELETE; SELECT" }
+  ]},
+  { day: 35, phase: "P2", focus: "Week 5 Review & JS Interactive App", tasks: [
+    { cat: "REV", title: "Sunday Review: Complete Logical Reasoning Mock + JS API Mini-App", sub: "Take a 30-Q full LR section test + build a JS Fetch/LocalStorage interactive task app" }
+  ]},
+  { day: 36, phase: "P2", focus: "English Grammar (Parts of Speech) + SQL Filtering, Sorting & Aggregates", tasks: [
+    { cat: "APT", title: "Verbal 3: Grammar — Parts of Speech & Articles", sub: "Nouns, Pronouns, Verbs, Adjectives, Adverbs, Prepositions, Conjunctions, Articles (a, an, the)" },
+    { cat: "WEB", title: "SQL 5: Filtering, Sorting, Aggregate Functions & Grouping", sub: "WHERE, Comparison/Logical operators, IN, BETWEEN, LIKE, IS NULL; ORDER BY (ASC/DESC); COUNT, SUM, AVG, MIN, MAX; GROUP BY, HAVING" }
+  ]},
+  { day: 37, phase: "P2", focus: "Subject-Verb Agreement & Tenses + SQL Constraints & Joins", tasks: [
+    { cat: "APT", title: "Verbal 3: Grammar — Subject-Verb Agreement & Tenses", sub: "Syntax rules, singular/plural traps, all 12 tenses & time-clause rules" },
+    { cat: "WEB", title: "SQL 5: Constraints & All SQL Joins", sub: "Primary Key, Foreign Key, Unique, Not Null, Check, Default; INNER, LEFT, RIGHT, FULL OUTER, SELF & CROSS JOIN" }
+  ]},
+  { day: 38, phase: "P2", focus: "Voice, Narration, Modals & Conditionals + Advanced SQL Queries", tasks: [
+    { cat: "APT", title: "Verbal 3: Active/Passive Voice, Direct/Indirect Speech, Modals & Conditionals", sub: "Voice & Narration transformations, Modals (can/could/may/might/should/must), Zero/1st/2nd/3rd Conditionals" },
+    { cat: "WEB", title: "SQL 5: Subqueries, CTE, Window Functions & Transactions", sub: "Subqueries, Correlated/Nested queries, CASE, Views, Indexes, CTE, Window functions (ROW_NUMBER, RANK), Stored procedures, Triggers, COMMIT/ROLLBACK/SAVEPOINT" }
+  ]},
+  { day: 39, phase: "P2", focus: "English Vocabulary + DSA Complexity & Arrays Part 1", tasks: [
+    { cat: "APT", title: "Verbal 3: Vocabulary Building", sub: "Synonyms, Antonyms, One-word Substitution, Idioms & Phrases, Contextual Vocabulary, Confusing Words" },
+    { cat: "DSA", title: "DSA 6A & 6B: Asymptotic Complexity & Arrays Basics", sub: "Algorithm analysis, Time & Space complexity, Big-O, Big-Ω, Big-Θ; Array traversal, insertion, deletion" }
+  ]},
+  { day: 40, phase: "P2", focus: "Sentence Correction & Error Spotting + DSA Arrays (Prefix Sum & Two Pointers)", tasks: [
+    { cat: "APT", title: "Verbal 3: Sentence Skills — Error Spotting & Fillers", sub: "Sentence Correction, Error Spotting, Fill in the Blanks, Sentence Completion" },
+    { cat: "DSA", title: "DSA 6B: Arrays Patterns — Prefix Sum, Two Pointers & Kadane's", sub: "Prefix sum array, Two-pointer pair/subarray problems, Sliding window on arrays, Kadane's Maximum Subarray Algorithm" }
+  ]},
+  { day: 41, phase: "P2", focus: "Para Jumbles & Sentence Rearrangement + DSA Strings", tasks: [
+    { cat: "APT", title: "Verbal 3: Para Jumbles & Sentence Rearrangement", sub: "Opening/closing sentence identification, pronoun/connector linking, PQRS rearrangement" },
+    { cat: "DSA", title: "DSA 6C: String Algorithms & Patterns", sub: "Character counting, Frequency array, Palindrome, Anagram, String reversal, Substrings, Two pointers & Sliding window on strings" }
+  ]},
+  { day: 42, phase: "P2", focus: "Week 6 Review & SQL + Array/String Coding Drill", tasks: [
+    { cat: "REV", title: "Sunday Review: Verbal + SQL Queries + 8 Array/String Coding Problems", sub: "Practice 20 SQL join/subquery questions + solve 8 LeetCode/GFG Easy-Medium Array & String problems in Java" }
+  ]},
+  { day: 43, phase: "P2", focus: "Reading Comprehension + DSA Searching Algorithms", tasks: [
+    { cat: "APT", title: "Verbal 3: Reading Comprehension (RC)", sub: "Main Idea, Inference, Author's Tone, Vocabulary in Context, Fact vs Opinion" },
+    { cat: "DSA", title: "DSA 6D: Linear & Binary Search + Variations", sub: "Linear search, Iterative & recursive Binary Search, First/last occurrence, Rotated sorted array, Binary search on answer" }
+  ]},
+  { day: 44, phase: "P2", focus: "Data Interpretation (Percentage & Ratio DI) + DSA Sorting Part 1", tasks: [
+    { cat: "APT", title: "DI & Analytical Data 4: Table, Bar, Line, Pie + Percentage & Ratio DI", sub: "Percentage-based DI & Ratio-based DI across Table, Bar, Line & Pie Charts" },
+    { cat: "DSA", title: "DSA 6E: Basic Sorting Algorithms", sub: "Bubble Sort, Selection Sort, Insertion Sort — implementation, dry run, stability & complexity" }
+  ]},
+  { day: 45, phase: "P2", focus: "Average, Multiple-Chart & Caselet DI + DSA Sorting Part 2", tasks: [
+    { cat: "APT", title: "DI & Analytical Data 4: Average, Multiple-Chart, Caselet & Data Sufficiency", sub: "Average-based DI, Multiple-chart DI (Bar + Table / Pie + Table), Caselet DI, DI Data Sufficiency" },
+    { cat: "DSA", title: "DSA 6E: Advanced Sorting Algorithms", sub: "Merge Sort (Divide & Conquer), Quick Sort (Partitioning), Counting Sort basics" }
+  ]},
+  { day: 46, phase: "P2", focus: "Mixed Quant Revision + DSA Linked List Part 1", tasks: [
+    { cat: "APT", title: "Aptitude Revision: Arithmetic & Number System Speed Test", sub: "Timed 25-minute mixed drill on Number System, Percentages, Ratio, Profit/Loss & SI/CI" },
+    { cat: "DSA", title: "DSA 6F: Singly Linked List Operations", sub: "Node structure, Head pointer, Traversal, Insertion (head/tail/pos), Deletion, Singly Linked List" }
+  ]},
+  { day: 47, phase: "P2", focus: "Mixed Reasoning Revision + DSA Linked List Part 2", tasks: [
+    { cat: "APT", title: "Aptitude Revision: Seating, Puzzles & Syllogism Speed Test", sub: "Timed 25-minute mixed drill on Linear/Circular seating, Puzzles & Syllogisms" },
+    { cat: "DSA", title: "DSA 6F: Doubly, Circular & Classic Linked List Problems", sub: "Doubly linked list, Circular linked list, Reverse linked list, Detect cycle (Floyd's), Find middle node" }
+  ]},
+  { day: 48, phase: "P2", focus: "Mixed Verbal Revision + DSA Stack", tasks: [
+    { cat: "APT", title: "Aptitude Revision: RC, Para Jumbles & Error Spotting Speed Test", sub: "Timed 25-minute mixed Verbal drill (2 RCs + Grammar + Para Jumbles)" },
+    { cat: "DSA", title: "DSA 6G: Stack & Expression Conversion", sub: "Stack implementation (Array & LinkedList), push/pop/peek, Valid Parentheses, Next Greater Element, Infix, Prefix & Postfix" }
+  ]},
+  { day: 49, phase: "P2", focus: "Week 7 Review & Linked List / Stack Coding Lab", tasks: [
+    { cat: "REV", title: "Sunday Review: Full Aptitude Section Mock + 8 Linked List & Stack Problems", sub: "Take 1 full 65-Q Aptitude test + code Linked List reversal, cycle detection & balanced parentheses in Java" }
+  ]},
+  { day: 50, phase: "P2", focus: "Advanced Quant Drill + DSA Queue & Deque", tasks: [
+    { cat: "APT", title: "Aptitude Drill: P&C, Probability, AP/GP & Clocks/Calendars", sub: "Solve 25 advanced quant problems focusing on speed and shortcut tricks" },
+    { cat: "DSA", title: "DSA 6H: Queue, Circular Queue, Deque & Priority Queue", sub: "Queue enqueue/dequeue, Circular queue, Double-ended queue (Deque), Priority Queue applications" }
+  ]},
+
+  // ================= PHASE 3: DAYS 51 TO 75 (FULL DSA + APTITUDE MOCKS) =================
+  { day: 51, phase: "P3", focus: "DI Speed Drill + DSA Hashing (HashMap & HashSet)", tasks: [
+    { cat: "APT", title: "Aptitude Drill: High-Speed Calculation & Multi-Chart DI", sub: "Solve 4 complete DI sets (20 questions) within 25 minutes" },
+    { cat: "DSA", title: "DSA 6I: Hashing, HashMap & HashSet", sub: "Hash table internals, collision handling, HashMap, HashSet, Frequency counting, Two Sum, Duplicate detection" }
+  ]},
+  { day: 52, phase: "P3", focus: "LR Analytical Drill + DSA Recursion", tasks: [
+    { cat: "APT", title: "Aptitude Drill: Input-Output, Data Sufficiency & Critical Reasoning", sub: "Solve 20 analytical reasoning problems (Statement/Assumptions, Course of Action, Input-Output)" },
+    { cat: "DSA", title: "DSA 6J: Recursion Fundamentals & Backtracking Intro", sub: "Base case vs recursive case, Call stack visualization, Factorial, Fibonacci, Array recursion, String recursion" }
+  ]},
+  { day: 53, phase: "P3", focus: "Quant Time-Speed-Work Drill + DSA Binary Trees", tasks: [
+    { cat: "APT", title: "Aptitude Drill: Time & Work, Pipes, Trains & Boats", sub: "Solve 25 mixed time-based word problems" },
+    { cat: "DSA", title: "DSA 6K: Binary Tree & Traversals", sub: "Binary tree structure, Inorder, Preorder, Postorder (recursive & iterative), Level-order (BFS) traversal, Height & Depth" }
+  ]},
+  { day: 54, phase: "P3", focus: "Verbal Cloze & Vocabulary Drill + DSA Binary Search Trees (BST)", tasks: [
+    { cat: "APT", title: "Aptitude Drill: Cloze Test, Idioms & Confusing Words", sub: "Complete 3 Cloze test passages + 30 vocabulary/idiom questions" },
+    { cat: "DSA", title: "DSA 6K: Binary Search Tree (BST) Operations", sub: "BST property, Search, Insert, Delete node in BST, Validate BST, LCA basics" }
+  ]},
+  { day: 55, phase: "P3", focus: "Algebra & Quadratic Drill + DSA Heaps & Priority Queue", tasks: [
+    { cat: "APT", title: "Aptitude Drill: Algebra, Quadratic Roots & Inequalities", sub: "Solve 25 algebra & inequality questions" },
+    { cat: "DSA", title: "DSA 6L: Min Heap, Max Heap & Heap Sort", sub: "Heapify operation, Min heap vs Max heap, PriorityQueue in Java, Kth largest/smallest element, Heap sort basics" }
+  ]},
+  { day: 56, phase: "P3", focus: "Week 8 Review & Trees/Heaps Coding Lab", tasks: [
+    { cat: "REV", title: "Sunday Review: Trees, BST & Hashing Coding Practice", sub: "Solve 8 problems on HashMap, Binary Tree traversals, BST & PriorityQueue" }
+  ]},
+  { day: 57, phase: "P3", focus: "Number System & Divisibility Drill + DSA Graphs Part 1", tasks: [
+    { cat: "APT", title: "Aptitude Drill: Remainders, Unit Digits & Factors", sub: "Solve 25 number theory problems" },
+    { cat: "DSA", title: "DSA 6M: Graph Representations & Traversals (BFS & DFS)", sub: "Vertices, Edges, Directed/Undirected, Adjacency Matrix vs Adjacency List, Breadth-First Search (BFS), Depth-First Search (DFS)" }
+  ]},
+  { day: 58, phase: "P3", focus: "Seating & Puzzle Marathon + DSA Graphs Part 2 (Shortest Path)", tasks: [
+    { cat: "APT", title: "Aptitude Drill: Multi-Variable Seating & Constraint Puzzles", sub: "Solve 4 complex seating & scheduling puzzles" },
+    { cat: "DSA", title: "DSA 6M: Graph Connected Components & Shortest Path Basics", sub: "Cycle detection in graphs, Number of islands (grid BFS/DFS), Shortest path in unweighted graph & Dijkstra intro" }
+  ]},
+  { day: 59, phase: "P3", focus: "Caselet DI Drill + DSA Dynamic Programming Part 1", tasks: [
+    { cat: "APT", title: "Aptitude Drill: Caselet & Missing-Data DI", sub: "Solve 3 Caselet DI sets + 2 Missing-data DI sets" },
+    { cat: "DSA", title: "DSA 6N: Dynamic Programming — Memoization & Tabulation", sub: "Overlapping subproblems, Optimal substructure, Top-down Memoization vs Bottom-up Tabulation, Climbing Stairs, House Robber" }
+  ]},
+  { day: 60, phase: "P3", focus: "Grammar & Voice/Narration Drill + DSA Dynamic Programming Part 2", tasks: [
+    { cat: "APT", title: "Aptitude Drill: Active/Passive Voice, Speech & Error Spotting", sub: "Solve 30 grammar transformation & error spotting questions" },
+    { cat: "DSA", title: "DSA 6N: Classic 1D & 2D DP Problems", sub: "Coin Change, 0/1 Knapsack, Longest Common Subsequence (LCS) basics" }
+  ]},
+  { day: 61, phase: "P3", focus: "Percentage/Profit-Loss/Mixtures Drill + DSA Greedy Algorithms", tasks: [
+    { cat: "APT", title: "Aptitude Drill: Commercial Arithmetic Mixed Set", sub: "Solve 25 problems on Percentage, Profit/Loss, Discount, Partnership & Alligation" },
+    { cat: "DSA", title: "DSA 6O: Greedy Concept & Classic Greedy Problems", sub: "Greedy choice property, Activity Selection / N Meetings in One Room, Fractional Knapsack, Coin greedy cases" }
+  ]},
+  { day: 62, phase: "P3", focus: "Full Aptitude Mock #2 + DSA Mixed Revision (Arrays to DP)", tasks: [
+    { cat: "APT", title: "Timed Full Aptitude Mock Test #2", sub: "Simulate real test environment (Quant + LR + Verbal + DI) and analyze weak areas" },
+    { cat: "DSA", title: "DSA Revision: 2-Problem Timed Coding Simulation (90 Mins)", sub: "Solve 1 Medium Array/String problem + 1 Hashing/DP/Tree problem under a 90-minute timer" }
+  ]},
+  { day: 63, phase: "P3", focus: "Week 9 Review & DSA Cheat-Sheet Consolidation", tasks: [
+    { cat: "REV", title: "Sunday Review: Complete DSA Complexity & Pattern Consolidation", sub: "Review Time/Space complexities of all sorting, searching, tree, graph & DP algorithms" }
+  ]},
+  { day: 64, phase: "P3", focus: "DBMS Fundamentals & ER Model", tasks: [
+    { cat: "APT", title: "Daily 30-Min Aptitude Warmup: Quant + LR Mixed (15 Qs)", sub: "Keep calculation speed sharp with 15 timed questions" },
+    { cat: "CS", title: "DBMS 7: Fundamentals, Data Models, Relational Model & ER Model", sub: "DBMS vs RDBMS, File system vs DBMS, 3-Schema Architecture, Users; Hierarchical/Network/Relational/OO models; Relation, Tuple, Attribute, Domain; ER Diagrams & Cardinality (1:1, 1:N, M:N)" }
+  ]},
+  { day: 65, phase: "P3", focus: "DBMS Keys & Normalization", tasks: [
+    { cat: "APT", title: "Daily 30-Min Aptitude Warmup: Verbal RC + Para Jumbles", sub: "1 Reading Comprehension passage + 5 Para Jumbles" },
+    { cat: "CS", title: "DBMS 7: Keys & Normalization (1NF to BCNF)", sub: "Super key, Candidate key, Primary key, Alternate key, Foreign key, Composite key; Functional Dependency, 1NF, 2NF, 3NF, BCNF, Denormalization" }
+  ]},
+  { day: 66, phase: "P3", focus: "DBMS Transactions, ACID & Concurrency Control", tasks: [
+    { cat: "APT", title: "Daily 30-Min Aptitude Warmup: Data Interpretation (2 Sets)", sub: "1 Pie Chart + 1 Bar/Line Chart DI" },
+    { cat: "CS", title: "DBMS 7: Transactions, ACID Properties & Concurrency", sub: "Transaction states, ACID properties, Commit/Rollback/Savepoint; Serializability, Shared vs Exclusive locks, Deadlock, Isolation levels" }
+  ]},
+  { day: 67, phase: "P3", focus: "DBMS Indexing, Objects & Advanced Concepts", tasks: [
+    { cat: "APT", title: "Daily 30-Min Aptitude Warmup: P&C, Probability & Series", sub: "15 mixed questions on P&C, Probability & Number/Alphabet Series" },
+    { cat: "CS", title: "DBMS 7: Indexing, Database Objects & Optimization", sub: "Clustered vs Non-clustered index, B-tree & Hash indexing basics; Tables, Views, Procedures, Functions, Triggers; Referential integrity, Backup/recovery, Query optimization, Distributed DB basics" }
+  ]},
+  { day: 68, phase: "P3", focus: "Operating Systems Fundamentals & Processes", tasks: [
+    { cat: "APT", title: "Daily 30-Min Aptitude Warmup: Seating Arrangement & Blood Relations", sub: "2 Seating puzzles + 5 Blood relation/direction questions" },
+    { cat: "CS", title: "Operating Systems 8: OS Fundamentals, Processes & Threads", sub: "Functions & Types of OS, Kernel, System calls; Process states, PCB, Process creation/termination, Context switching; Process vs Thread, Multithreading, User vs Kernel threads" }
+  ]},
+  { day: 69, phase: "P3", focus: "OS CPU Scheduling & Synchronization", tasks: [
+    { cat: "APT", title: "Daily 30-Min Aptitude Warmup: Profit/Loss, Interest & Averages", sub: "15 timed arithmetic questions" },
+    { cat: "CS", title: "Operating Systems 8: CPU Scheduling & Process Synchronization", sub: "FCFS, SJF, SRTF, Round Robin, Priority scheduling, Turnaround/Waiting time; Race condition, Critical section, Mutex, Semaphore, Monitor, Producer-Consumer, Reader-Writer" }
+  ]},
+  { day: 70, phase: "P3", focus: "Week 10 Review: DBMS & OS Interview Q&A", tasks: [
+    { cat: "REV", title: "Sunday Review: Top 50 DBMS & OS Interview Questions + SQL Practice", sub: "Revise ACID, Normalization, Joins, Scheduling, Mutex vs Semaphore" }
+  ]},
+
+  // ================= PHASE 4: DAYS 71 TO 90 (OS, COMPUTER NETWORKS & FULL MOCKS) =================
+  { day: 71, phase: "P4", focus: "OS Deadlocks & Memory Management", tasks: [
+    { cat: "APT", title: "Daily 30-Min Aptitude Warmup: Syllogism & Data Sufficiency", sub: "15 logical reasoning questions" },
+    { cat: "CS", title: "Operating Systems 8: Deadlocks & Virtual Memory Management", sub: "Four necessary deadlock conditions, Prevention, Avoidance (Banker's algorithm), Detection & Recovery; RAM, Virtual memory, Paging, Segmentation, Page fault, FIFO/LRU/Optimal replacement" }
+  ]},
+  { day: 72, phase: "P4", focus: "OS Storage, Disk Scheduling & Protection", tasks: [
+    { cat: "APT", title: "Daily 30-Min Aptitude Warmup: Grammar & Error Spotting", sub: "20 grammar & sentence improvement questions" },
+    { cat: "CS", title: "Operating Systems 8: File Systems, Disk Scheduling & Thrashing", sub: "File allocation methods, Disk scheduling (FCFS, SSTF, SCAN, C-SCAN), Cache, Buffer, Internal/External Fragmentation, Thrashing, Boot process, Security basics" }
+  ]},
+  { day: 73, phase: "P4", focus: "Computer Networks: Fundamentals, OSI & TCP/IP Models", tasks: [
+    { cat: "APT", title: "Daily 30-Min Aptitude Warmup: Time, Speed, Distance & Work", sub: "15 time & work / train / boat problems" },
+    { cat: "CS", title: "Computer Networks 9: Fundamentals, OSI 7 Layers, TCP/IP & Devices", sub: "LAN, MAN, WAN, PAN, Topologies; All 7 OSI layers & functions; TCP/IP 4 layers; Hub, Switch, Router, Bridge, Gateway, Repeater, Modem" }
+  ]},
+  { day: 74, phase: "P4", focus: "Computer Networks: Addressing, Protocols & Transport Layer", tasks: [
+    { cat: "APT", title: "Daily 30-Min Aptitude Warmup: Caselet DI & Ratio DI", sub: "2 complete DI sets" },
+    { cat: "CS", title: "Computer Networks 9: IP Addressing, Protocols & Transport Layer", sub: "MAC vs IP, IPv4 vs IPv6, Public/Private, Static/Dynamic IP; HTTP, HTTPS, FTP, SMTP, POP3, IMAP, DNS, DHCP, SSH; TCP vs UDP, TCP 3-way handshake, Flow & Congestion control, Ports" }
+  ]},
+  { day: 75, phase: "P4", focus: "Computer Networks: Network Layer, Application Layer & Security", tasks: [
+    { cat: "APT", title: "Daily 30-Min Aptitude Warmup: Clocks, Calendars & Number Series", sub: "15 mixed reasoning & clock/calendar questions" },
+    { cat: "CS", title: "Computer Networks 9: Routing, Subnetting, Web/DNS & Network Security", sub: "Routing, Packets, Subnetting basics, ARP, ICMP, NAT; Web, DNS resolution, Email, HTTP request/response; Firewall, Encryption basics, SSL/TLS, VPN, Authentication" }
+  ]},
+  { day: 76, phase: "P4", focus: "Full-Stack Integration Day (HTML + CSS + JS + Java + SQL)", tasks: [
+    { cat: "WEB", title: "End-to-End Architecture Review", sub: "Review how Frontend (HTML/CSS/JS fetch) communicates with Backend (Java/REST APIs/JSON) and Database (SQL/JDBC)" },
+    { cat: "JAVA", title: "Java OOPs + Collections + Exception Live Coding Practice", sub: "Write clean, bug-free Java programs for Fibonacci, Prime, Palindrome, Anagram, Array rotation & HashMap frequency" }
+  ]},
+  { day: 77, phase: "P4", focus: "Week 11 Review: Complete Core CS (DBMS + OS + CN) Mock", tasks: [
+    { cat: "REV", title: "Sunday Review: 60-Question Core CS MCQ Test + Error Log", sub: "Test yourself on DBMS, Operating Systems & Computer Networks concepts" }
+  ]},
+  { day: 78, phase: "P4", focus: "Full-Length Mock Test #3 (Aptitude + Coding)", tasks: [
+    { cat: "APT", title: "Full Mock #3 — Part A: Quantitative, Reasoning & Verbal (75 Mins)", sub: "Strict sectional timer simulation with zero negative marking strategy" },
+    { cat: "DSA", title: "Full Mock #3 — Part B: Adv Quant + 2 Coding Problems (115 Mins)", sub: "Solve 2 coding problems in Java using standard input (Scanner) within 90 minutes" }
+  ]},
+  { day: 79, phase: "P4", focus: "Mock #3 Deep Analysis & Weak Topic Patching", tasks: [
+    { cat: "REV", title: "Analyze Every Wrong/Slow Question from Mock #3", sub: "Re-solve missed Quant/LR/DI problems and optimize slow Java coding solutions" }
+  ]},
+  { day: 80, phase: "P4", focus: "Rapid Revision: Complete Quantitative Aptitude Formulas", tasks: [
+    { cat: "APT", title: "Quant Formula & Shortcut Sheet Revision (1A to 1F)", sub: "Revise Number System, Percentage fractions, CI-SI trees, TSD, Algebra, P&C, Probability & DI" },
+    { cat: "DSA", title: "DSA Top 15 Must-Do Interview Problems (Part 1)", sub: "Arrays, Strings, Binary Search, Linked List & Stack classic interview problems" }
+  ]},
+  { day: 81, phase: "P4", focus: "Rapid Revision: Complete Logical Reasoning & Verbal Rules", tasks: [
+    { cat: "APT", title: "LR & Verbal Quick Rules Revision (2A–2G & 3)", sub: "Syllogism Venn rules, Seating shortcuts, Grammar SVA/Tenses/Voice rules & RC strategy" },
+    { cat: "DSA", title: "DSA Top 15 Must-Do Interview Problems (Part 2)", sub: "Hashing, Recursion, Binary Trees, BST, Graphs (BFS/DFS) & Basic DP" }
+  ]},
+  { day: 82, phase: "P4", focus: "Rapid Revision: Java Core, OOPs, Collections & Java 8", tasks: [
+    { cat: "JAVA", title: "Java Complete Revision (1A to 1R)", sub: "JVM, OOPs 4 pillars, String immutability, Exception hierarchy, HashMap internals, Streams & Threads" },
+    { cat: "WEB", title: "SQL & DBMS Rapid Revision (SQL Queries + ACID + Normalization)", sub: "Practice Joins, GROUP BY/HAVING, 2nd highest salary, 1NF–BCNF & Indexing" }
+  ]},
+  { day: 83, phase: "P4", focus: "Rapid Revision: HTML, CSS, JavaScript, OS & Networks", tasks: [
+    { cat: "WEB", title: "Frontend & Async JS Revision (HTML5, Flexbox/Grid, Closures, Promises, DOM)", sub: "Review semantic tags, box model, event loop, fetch/JSON & LocalStorage" },
+    { cat: "CS", title: "OS & Computer Networks Rapid Revision", sub: "CPU Scheduling, Deadlocks, Paging, OSI/TCP-IP layers, HTTP/HTTPS, DNS, TCP 3-way handshake" }
+  ]},
+  { day: 84, phase: "P4", focus: "Week 12 Review: Full-Length Mock Test #4", tasks: [
+    { cat: "REV", title: "Sunday Full Mock #4 (190-Minute Complete Exam Simulation)", sub: "Full timed test covering Aptitude + Advanced Quant + 2 Java Coding Problems" }
+  ]},
+  { day: 85, phase: "P4", focus: "Technical Interview Prep: Java + SQL + Coding Live Explanation", tasks: [
+    { cat: "JAVA", title: "Mock Technical Round 1: Java & DSA Explanation", sub: "Practice explaining time/space complexity and writing code cleanly on paper/editor" },
+    { cat: "WEB", title: "Mock Technical Round 1: SQL & Web APIs", sub: "Explain REST APIs (GET/POST/PUT/DELETE), JSON, OAuth & SQL joins clearly" }
+  ]},
+  { day: 86, phase: "P4", focus: "Technical Interview Prep: DBMS + OS + Networks", tasks: [
+    { cat: "CS", title: "Mock Technical Round 2: Core CS Fundamentals", sub: "Answer rapid-fire questions on Normalization, ACID, Deadlocks, Paging, OSI layers & TCP vs UDP" },
+    { cat: "APT", title: "25-Minute Speed Calculation & Puzzle Tune-up", sub: "10 Quant + 10 LR + 5 Verbal warm-up questions" }
+  ]},
+  { day: 87, phase: "P4", focus: "Resume, Internship & Project Walkthrough", tasks: [
+    { cat: "REV", title: "Prepare 2-Minute Pitch for Zoho Internship & Final-Year Project", sub: "Structure problem statement, architecture, your exact role, tools used (Deluge/APIs/Git), and challenges solved" }
+  ]},
+  { day: 88, phase: "P4", focus: "Full-Length Final Mock Test #5", tasks: [
+    { cat: "REV", title: "Final Grand Mock #5 (Full Aptitude + Coding + Core CS)", sub: "Final benchmark test before completion of the 90-day plan" }
+  ]},
+  { day: 89, phase: "P4", focus: "Light Formula, Syntax & Error-Log Review", tasks: [
+    { cat: "REV", title: "Review Personal Error Log, Key Formulas & SQL/Java Cheat-Sheets", sub: "No heavy new topics — consolidate confidence across all 9 software modules & 4 aptitude modules" }
+  ]},
+  { day: 90, phase: "P4", focus: "Day 90 Milestone: Complete Syllabus Verification & Next Steps", tasks: [
+    { cat: "REV", title: "Final Checklist Audit & Export Progress Backup", sub: "Verify 100% completion across Aptitude & Software tracks and export your JSON backup" }
+  ]}
+];
+
+// Generate actual calendar dates starting tomorrow (Saturday, Dec 12, 2026)
+const START_DATE = new Date(2026, 11, 12); // Month is 0-indexed: 11 = December
+const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+const SCHEDULE_DATA = RAW_DAYS.map((item, idx) => {
+  const d = new Date(START_DATE);
+  d.setDate(START_DATE.getDate() + idx);
+  const dateStr = `${DAY_NAMES[d.getDay()]}, ${String(d.getDate()).padStart(2, '0')} ${MONTH_NAMES[d.getMonth()]} ${d.getFullYear()}`;
+  const isoStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+  return {
+    ...item,
+    dateStr,
+    isoStr,
+    tasks: item.tasks.map((t, tIdx) => ({
+      ...t,
+      id: `d${item.day}-t${tIdx + 1}`
+    }))
+  };
+});
+
+const PHASES = [
+  { key: "P1", label: "Phase 1 • Days 1–25", title: "Quant + Core Java & HTML/CSS", sub: "Dec 12 – Jan 5", color: "#1e40af", bg: "#dbeafe" },
+  { key: "P2", label: "Phase 2 • Days 26–50", title: "LR + JS + SQL + DSA Basics", sub: "Jan 6 – Jan 30", color: "#0f766e", bg: "#ccfbf1" },
+  { key: "P3", label: "Phase 3 • Days 51–75", title: "Full DSA + DBMS + OS + CN", sub: "Jan 31 – Feb 24", color: "#b45309", bg: "#fef3c7" },
+  { key: "P4", label: "Phase 4 • Days 76–90", title: "Full Mocks & Interview Prep", sub: "Feb 25 – Mar 11", color: "#6d28d9", bg: "#ede9fe" }
+];
+
+const STORAGE_KEY = "nelsi_90day_apt_soft_schedule_v1";
+let completedMap = {};
+let activePhase = "ALL";
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) completedMap = JSON.parse(raw);
+  } catch (e) {
+    completedMap = {};
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(completedMap));
+  } catch (e) {}
+}
+
+function toggleTask(taskId) {
+  if (completedMap[taskId]) {
+    delete completedMap[taskId];
+  } else {
+    completedMap[taskId] = true;
+  }
+  saveState();
+  updateStats();
+  renderSchedule();
+}
+
+function toggleWholeDay(dayNum) {
+  const dayObj = SCHEDULE_DATA.find(d => d.day === dayNum);
+  if (!dayObj) return;
+  const allDone = dayObj.tasks.every(t => completedMap[t.id]);
+  dayObj.tasks.forEach(t => {
+    if (allDone) {
+      delete completedMap[t.id];
+    } else {
+      completedMap[t.id] = true;
+    }
+  });
+  saveState();
+  updateStats();
+  renderSchedule();
+}
+
+function setPhase(phaseKey) {
+  activePhase = phaseKey;
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.phase === phaseKey);
+  });
+  updatePhaseCards();
+  renderSchedule();
+}
+
+function updateStats() {
+  let totalTasks = 0;
+  let doneTasks = 0;
+  let doneDays = 0;
+
+  SCHEDULE_DATA.forEach(d => {
+    let dayAllDone = true;
+    d.tasks.forEach(t => {
+      totalTasks++;
+      if (completedMap[t.id]) {
+        doneTasks++;
+      } else {
+        dayAllDone = false;
+      }
+    });
+    if (dayAllDone) doneDays++;
+  });
+
+  const pct = totalTasks === 0 ? 0 : Math.round((doneTasks / totalTasks) * 100);
+  document.getElementById("overallStats").textContent = `${doneTasks} / ${totalTasks} Tasks Completed (${pct}%) • ${doneDays} / 90 Days Done`;
+  document.getElementById("overallBar").style.width = pct + "%";
+
+  updatePhaseCards();
+}
+
+function updatePhaseCards() {
+  const grid = document.getElementById("phaseGrid");
+  grid.innerHTML = "";
+
+  PHASES.forEach(p => {
+    let total = 0;
+    let done = 0;
+    SCHEDULE_DATA.forEach(d => {
+      if (d.phase === p.key) {
+        d.tasks.forEach(t => {
+          total++;
+          if (completedMap[t.id]) done++;
+        });
+      }
+    });
+    const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+    const isAct = activePhase === p.key;
+
+    const card = document.createElement("div");
+    card.className = "phase-card" + (isAct ? " active" : "");
+    card.onclick = () => setPhase(isAct ? "ALL" : p.key);
+    card.innerHTML = `
+      <div class="phase-head">
+        <span class="phase-tag" style="background:${p.bg}; color:${p.color};">${p.label}</span>
+        <span class="phase-pct" style="color:${p.color};">${pct}%</span>
+      </div>
+      <div class="phase-title">${p.title}</div>
+      <div class="phase-sub">${p.sub} • ${done}/${total} tasks</div>
+      <div class="mini-bar">
+        <div class="mini-bar-fill" style="width:${pct}%; background:${p.color};"></div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function getCatMeta(cat) {
+  switch (cat) {
+    case "APT": return { label: "Aptitude", cls: "c-apt" };
+    case "JAVA": return { label: "Java", cls: "c-java" };
+    case "WEB": return { label: "Web / SQL", cls: "c-web" };
+    case "DSA": return { label: "DSA", cls: "c-dsa" };
+    case "CS": return { label: "Core CS", cls: "c-cs" };
+    default: return { label: "Review / Mock", cls: "c-rev" };
+  }
+}
+
+function renderSchedule() {
+  const container = document.getElementById("scheduleContainer");
+  const searchVal = document.getElementById("searchInput").value.trim().toLowerCase();
+  const catVal = document.getElementById("catFilter").value;
+  const statusVal = document.getElementById("statusFilter").value;
+
+  container.innerHTML = "";
+  let renderedCount = 0;
+
+  SCHEDULE_DATA.forEach(dayObj => {
+    if (activePhase !== "ALL" && dayObj.phase !== activePhase) return;
+
+    const isDayComplete = dayObj.tasks.every(t => completedMap[t.id]);
+    if (statusVal === "DONE" && !isDayComplete) return;
+    if (statusVal === "PENDING" && isDayComplete) return;
+
+    if (catVal !== "ALL") {
+      const hasCat = dayObj.tasks.some(t => t.cat === catVal);
+      if (!hasCat) return;
+    }
+
+    if (searchVal) {
+      const hay = (
+        `day ${dayObj.day} ${dayObj.dateStr} ${dayObj.focus} ` +
+        dayObj.tasks.map(t => t.title + " " + t.sub).join(" ")
+      ).toLowerCase();
+      if (!hay.includes(searchVal)) return;
+    }
+
+    renderedCount++;
+    const doneInDay = dayObj.tasks.filter(t => completedMap[t.id]).length;
+
+    const card = document.createElement("div");
+    card.className = "day-card" + (isDayComplete ? " day-complete" : "");
+    card.id = `day-card-${dayObj.day}`;
+
+    const tasksHtml = dayObj.tasks.map(t => {
+      const checked = !!completedMap[t.id];
+      const meta = getCatMeta(t.cat);
+      return `
+        <div class="task-box ${checked ? "checked" : ""}">
+          <input type="checkbox" id="chk-${t.id}" ${checked ? "checked" : ""} onchange="toggleTask('${t.id}')">
+          <label class="task-label" for="chk-${t.id}">
+            <span class="cat-badge ${meta.cls}">${meta.label}</span>
+            <div class="task-title">${t.title}</div>
+            <div class="task-details">${t.sub}</div>
+          </label>
+        </div>
+      `;
+    }).join("");
+
+    card.innerHTML = `
+      <div class="day-header">
+        <div class="day-left">
+          <span class="day-num">DAY ${dayObj.day}</span>
+          <span class="day-date">${dayObj.dateStr}</span>
+          <span class="day-focus">— ${dayObj.focus}</span>
+        </div>
+        <div class="day-right">
+          <span class="day-status-pill">${isDayComplete ? "✓ Completed" : `${doneInDay}/${dayObj.tasks.length} Done`}</span>
+          <button class="mark-day-btn" onclick="toggleWholeDay(${dayObj.day})">
+            ${isDayComplete ? "Unmark Day" : "✓ Mark Day Done"}
+          </button>
+        </div>
+      </div>
+      <div class="day-tasks">
+        ${tasksHtml}
+      </div>
+    `;
+
+    container.appendChild(card);
+  });
+
+  if (renderedCount === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <strong>No schedule days match your current filter.</strong><br>
+        <span style="font-size:0.84rem;">Try clearing your search or switching phase/subject/status filters.</span>
+      </div>
+    `;
+  }
+}
+
+function jumpToToday() {
+  setPhase("ALL");
+  document.getElementById("searchInput").value = "";
+  document.getElementById("catFilter").value = "ALL";
+  document.getElementById("statusFilter").value = "ALL";
+  renderSchedule();
+
+  const firstPending = SCHEDULE_DATA.find(d => !d.tasks.every(t => completedMap[t.id]));
+  if (firstPending) {
+    const el = document.getElementById(`day-card-${firstPending.day}`);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.style.outline = "2px solid #2563eb";
+      setTimeout(() => { el.style.outline = "none"; }, 2000);
+    }
+  }
+}
+
+function exportProgress() {
+  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(completedMap, null, 2));
+  const a = document.createElement("a");
+  a.setAttribute("href", dataStr);
+  a.setAttribute("download", "Nelsi_90Day_Schedule_Backup.json");
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+function importProgress(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (typeof parsed === "object" && parsed !== null) {
+        completedMap = parsed;
+        saveState();
+        updateStats();
+        renderSchedule();
+        alert("Schedule progress restored!");
+      }
+    } catch (err) {
+      alert("Invalid backup JSON file.");
+    }
+  };
+  reader.readAsText(file);
+}
+
+function resetProgress() {
+  if (confirm("Reset all 90 days of checked tasks?")) {
+    completedMap = {};
+    saveState();
+    updateStats();
+    renderSchedule();
+  }
+}
+
+loadState();
+updateStats();
+renderSchedule();
+</script>
+</body>
+</html>
